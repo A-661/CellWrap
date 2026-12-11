@@ -21,7 +21,7 @@
 
 int main()
 {
-    std::cout << "CellWrap.Core " << cellwrap::version() << '\n';
+    std::cout << "CellWrap.Core " << CellWrap::Version() << '\n';
 
     std::unique_ptr<RGFW_window, decltype(&RGFW_window_close)> window(
         RGFW_createWindow("CellWrap", 0, 0, 1, 1, RGFW_windowOpenGL | RGFW_windowHide),

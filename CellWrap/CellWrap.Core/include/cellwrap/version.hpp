@@ -1,6 +1,6 @@
 #pragma once
 
-namespace cellwrap
+namespace CellWrap
 {
-    [[nodiscard]] const char* version() noexcept;
+    [[nodiscard]] const char* Version() noexcept;
 }
