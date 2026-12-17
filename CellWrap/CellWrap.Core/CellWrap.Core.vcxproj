@@ -30,9 +30,11 @@
   </ImportGroup>
   <ItemGroup>
     <ClInclude Include="include\cellwrap\Grid2D.h" />
+    <ClInclude Include="include\cellwrap\MarchingSquares.h" />
     <ClInclude Include="include\cellwrap\Simulation2D.h" />
     <ClInclude Include="include\cellwrap\version.hpp" />
     <ClCompile Include="CellWrap.Core.cpp" />
+    <ClCompile Include="MarchingSquares.cpp" />
     <ClCompile Include="Simulation2D.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
