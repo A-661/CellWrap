@@ -1,3 +1,4 @@
+#include <cellwrap/MarchingSquares.h>
 #include <cellwrap/Simulation2D.h>
 #include <cellwrap/version.hpp>
 
@@ -54,7 +55,7 @@ static CellWrap::Simulation2D CreateSimulation(const std::vector<Circle>& circle
     return sim;
 }
 
-static void Draw(const std::vector<uint8_t>& cells, const std::vector<uint8_t>& solid)
+static void Draw(const std::vector<uint8_t>& cells, const std::vector<uint8_t>& solid, bool pixelMode)
 {
     glClear(GL_COLOR_BUFFER_BIT);
     glBegin(GL_POINTS);
@@ -65,15 +66,26 @@ static void Draw(const std::vector<uint8_t>& cells, const std::vector<uint8_t>& 
             const int i = y * Size + x;
             if (!cells[i]) continue;
 
-            if (!cells[i - 1] || !cells[i + 1] || !cells[i - Size] || !cells[i + Size])
+            if (pixelMode && (!cells[i - 1] || !cells[i + 1] || !cells[i - Size] || !cells[i + Size]))
                 glColor3ub(255, 255, 255);
             else if (solid[i])
                 glColor3ub(255, 100, 100);
             else
-                glColor3ub(100, 100, 100);
+                glColor3ub(70, 70, 70);
 
             glVertex2i(x, y);
         }
+    }
+    glEnd();
+    if (pixelMode) return;
+
+    const auto contour = CellWrap::MarchingSquares(cells, Size, Size);
+    glColor3ub(255, 255, 255);
+    glBegin(GL_LINES);
+    for (const auto& [a, b] : contour)
+    {
+        glVertex2f(a.X, a.Y);
+        glVertex2f(b.X, b.Y);
     }
     glEnd();
 }
@@ -102,9 +114,14 @@ int main()
     }
 
     std::cout << "OpenGL " << version << " (" << renderer << ")\n";
+    std::cout << "LMB add/drag   RMB remove   Wheel resize\n";
     glViewport(Margin, Margin, Size * Scale, Size * Scale);
     glOrtho(-0.5, Size - 0.5, -0.5, Size - 0.5, -1, 1);
     glPointSize(Scale);
+    glLineWidth(1.5f);
+    glEnable(GL_LINE_SMOOTH);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glClearColor(0.05f, 0.075f, 0.11f, 1.0f);
 
     std::vector<Circle> circles{{128, 184, 32}, {64, 72, 32}, {192, 72, 32}};
@@ -117,6 +134,7 @@ int main()
     std::size_t step = 0;
     bool paused = false;
     bool settled = false;
+    bool pixelMode = false;
     bool redraw = true;
     auto advance = [&]
     {
@@ -144,6 +162,11 @@ int main()
             {
                 const auto key = event.key.value;
                 if (key == RGFW_escape) return 0;
+                if (key == RGFW_f && !event.key.repeat)
+                {
+                    pixelMode = !pixelMode;
+                    redraw = true;
+                }
                 if (key == RGFW_left || key == RGFW_right)
                 {
                     paused = true;
@@ -235,11 +258,11 @@ int main()
 
         if (redraw)
         {
-            const auto title = "CellWrap  |  ← Step " + std::to_string(step) +
-                (settled ? "/" + std::to_string(frames.size() - 1) : "") + " →  |  ↑↓ Blur " +
-                std::to_string(blur) + "  |  LMB add/drag   RMB remove   Wheel resize";
+            const auto title = std::string("CellWrap | ") + (pixelMode ? "Pixel" : "Marching Squares") +
+                " (F to switch mode) | ←→ Step " + std::to_string(step) +
+                (settled ? "/" + std::to_string(frames.size() - 1) : "") + "  ↑↓ Blur " + std::to_string(blur);
             RGFW_window_setName(window.get(), title.c_str());
-            Draw(frames[step], sim.Grid().Solid);
+            Draw(frames[step], sim.Grid().Solid, pixelMode);
             RGFW_window_swapBuffers_OpenGL(window.get());
             redraw = false;
         }
