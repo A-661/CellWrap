@@ -18,8 +18,23 @@
     <ClCompile Include="CellWrap.Core.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="MarchingSquares.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Simulation2D.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="include\cellwrap\Grid2D.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cellwrap\MarchingSquares.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cellwrap\Simulation2D.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="include\cellwrap\version.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>

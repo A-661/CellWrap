@@ -1,8 +1,8 @@
 #include <cellwrap/version.hpp>
 
-namespace cellwrap
+namespace CellWrap
 {
-    const char* version() noexcept
+    const char* Version() noexcept
     {
         return "0.0.0";
     }
