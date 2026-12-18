@@ -32,6 +32,9 @@
     <ClInclude Include="include\cellwrap\Grid2D.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="include\cellwrap\Grid3D.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="include\cellwrap\MarchingSquares.h">
       <Filter>Header Files</Filter>
     </ClInclude>

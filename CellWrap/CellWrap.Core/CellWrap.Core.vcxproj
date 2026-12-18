@@ -31,6 +31,7 @@
   <ItemGroup>
     <ClInclude Include="Blur.h" />
     <ClInclude Include="include\cellwrap\Grid2D.h" />
+    <ClInclude Include="include\cellwrap\Grid3D.h" />
     <ClInclude Include="include\cellwrap\MarchingSquares.h" />
     <ClInclude Include="include\cellwrap\Simulation2D.h" />
     <ClInclude Include="include\cellwrap\version.hpp" />
