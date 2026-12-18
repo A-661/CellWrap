@@ -26,6 +26,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Blur.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="include\cellwrap\Grid2D.h">
       <Filter>Header Files</Filter>
     </ClInclude>

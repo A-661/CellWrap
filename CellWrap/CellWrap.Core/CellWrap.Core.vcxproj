@@ -29,6 +29,7 @@
     <Import Project="..\CellWrap.props" />
   </ImportGroup>
   <ItemGroup>
+    <ClInclude Include="Blur.h" />
     <ClInclude Include="include\cellwrap\Grid2D.h" />
     <ClInclude Include="include\cellwrap\MarchingSquares.h" />
     <ClInclude Include="include\cellwrap\Simulation2D.h" />
