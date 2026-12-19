@@ -24,6 +24,9 @@
     <ClCompile Include="Simulation2D.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Simulation3D.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Blur.h">
@@ -39,6 +42,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="include\cellwrap\Simulation2D.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cellwrap\Simulation3D.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="include\cellwrap\version.hpp">
