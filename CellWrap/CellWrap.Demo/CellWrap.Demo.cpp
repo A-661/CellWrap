@@ -2,21 +2,7 @@
 #include <cellwrap/Simulation2D.h>
 #include <cellwrap/version.hpp>
 
-#define RGFWDEF
-#define RGFW_OPENGL
-#include "third_party/RGFW.h"
-
-#ifdef _WIN32
-#define WIN32_LEAN_AND_MEAN
-#define NOMINMAX
-#include <windows.h>
-#endif
-#ifdef __APPLE__
-#define GL_SILENCE_DEPRECATION
-#include <OpenGL/gl.h>
-#else
-#include <GL/gl.h>
-#endif
+#include "Demo.h"
 
 #include <algorithm>
 #include <cassert>
@@ -90,6 +76,8 @@ static void Draw(const std::vector<uint8_t>& cells, const std::vector<uint8_t>& 
     glEnd();
 }
 
+static bool Run2D(RGFW_window* window);
+
 int main()
 {
     std::cout << "CellWrap.Core " << CellWrap::Version() << '\n';
@@ -114,15 +102,28 @@ int main()
     }
 
     std::cout << "OpenGL " << version << " (" << renderer << ")\n";
-    std::cout << "LMB add/drag   RMB remove   Wheel resize\n";
+    std::cout << "Tab switch 3D/2D   Esc quit\n"
+                 "3D: LMB orbit   Wheel zoom   Space play/pause   N step   R reset   B switch Line Majority/Blur\n"
+                 "2D: LMB add/drag   RMB remove   Wheel resize\n";
     glViewport(Margin, Margin, Size * Scale, Size * Scale);
-    glOrtho(-0.5, Size - 0.5, -0.5, Size - 0.5, -1, 1);
-    glPointSize(Scale);
-    glLineWidth(1.5f);
-    glEnable(GL_LINE_SMOOTH);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glClearColor(0.05f, 0.075f, 0.11f, 1.0f);
+
+    while (Run3D(window.get()) && Run2D(window.get())) {}
+}
+
+static bool Run2D(RGFW_window* window)
+{
+    glDisable(GL_DEPTH_TEST);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrtho(-0.5, Size - 0.5, -0.5, Size - 0.5, -1, 1);
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+    glPointSize(Scale);
+    glLineWidth(1.5f);
+    glEnable(GL_LINE_SMOOTH);
 
     std::vector<Circle> circles{{128, 184, 32}, {64, 72, 32}, {192, 72, 32}};
     int blur = 14;
@@ -154,14 +155,15 @@ int main()
     {
         bool restart = false;
         RGFW_event event;
-        while (RGFW_window_checkEvent(window.get(), &event))
+        while (RGFW_window_checkEvent(window, &event))
         {
-            if (event.type == RGFW_quit) return 0;
+            if (event.type == RGFW_quit) return false;
             if (event.type == RGFW_windowRefresh) redraw = true;
             if (event.type == RGFW_keyPressed)
             {
                 const auto key = event.key.value;
-                if (key == RGFW_escape) return 0;
+                if (key == RGFW_escape) return false;
+                if (key == RGFW_tab && !event.key.repeat) return true;
                 if (key == RGFW_f && !event.key.repeat)
                 {
                     pixelMode = !pixelMode;
@@ -258,12 +260,12 @@ int main()
 
         if (redraw)
         {
-            const auto title = std::string("CellWrap | ") + (pixelMode ? "Pixel" : "Marching Squares") +
-                " (F to switch mode) | ←→ Step " + std::to_string(step) +
+            const auto title = std::string("CellWrap 2D | Tab 3D | F ") + (pixelMode ? "Pixel" : "Marching Squares") +
+                " | ←→ " + std::to_string(step) +
                 (settled ? "/" + std::to_string(frames.size() - 1) : "") + "  ↑↓ Blur " + std::to_string(blur);
-            RGFW_window_setName(window.get(), title.c_str());
+            RGFW_window_setName(window, title.c_str());
             Draw(frames[step], sim.Grid().Solid, pixelMode);
-            RGFW_window_swapBuffers_OpenGL(window.get());
+            RGFW_window_swapBuffers_OpenGL(window);
             redraw = false;
         }
         const auto wait = std::chrono::ceil<std::chrono::milliseconds>(nextStep - Clock::now()).count();

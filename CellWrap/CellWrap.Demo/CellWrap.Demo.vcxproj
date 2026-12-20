@@ -37,10 +37,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="CellWrap.Demo.cpp" />
+    <ClCompile Include="Demo3D.cpp" />
     <ClCompile Include="rgfw_backend.c">
       <LanguageStandard_C>stdc17</LanguageStandard_C>
       <WarningLevel>Level3</WarningLevel>
     </ClCompile>
+    <ClInclude Include="Demo.h" />
     <ClInclude Include="third_party\RGFW.h" />
   </ItemGroup>
   <ItemGroup>
